@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import axios from "axios";
 
 const Register = () => {
   const [username, setUsername] = useState("");
@@ -13,7 +14,16 @@ const Register = () => {
       password,
     };
 
-    console.log(userData);
+    try {
+      const response = axios.post(
+        "http://127.0.0.1:8000/api/v1/register/",
+        userData,
+      );
+      console.log(response.data);
+      console.log("Registration successful");
+    } catch (error) {
+      console.error("Registration error:", error.response.data);
+    }
   };
   return (
     <>
