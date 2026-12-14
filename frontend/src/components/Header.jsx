@@ -5,6 +5,15 @@ import { AuthContext } from "../AuthProvider";
 
 const Header = () => {
   const { isLoggedIn, setIsLoggedIn } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
+    setIsLoggedIn(false);
+    console.log("logged out");
+    navigate("/login");
+  };
   return (
     <>
       <nav className="navbar container pt-3 pb-3 align-items-start">
@@ -13,7 +22,9 @@ const Header = () => {
         </Link>
         <div>
           {isLoggedIn ? (
-            <button className="btn btn-danger">Logout</button>
+            <button className="btn btn-danger" onClick={handleLogout}>
+              Logout
+            </button>
           ) : (
             <>
               <Button class="btn-outline-info" text="Login" url="/login" />
