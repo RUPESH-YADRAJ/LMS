@@ -1,14 +1,19 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faSpinner } from "@fortawesome/free-solid-svg-icons";
 
 const Register = () => {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
+  const [success, setSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const handleRegistration = async (e) => {
     e.preventDefault();
+    setLoading(true);
     const userData = {
       username,
       email,
@@ -20,10 +25,12 @@ const Register = () => {
         "http://127.0.0.1:8000/api/v1/register/",
         userData,
       );
-      console.log(response.data);
-      console.log("Registration successful");
+      setErrors({});
+      setSuccess(true);
     } catch (error) {
       setErrors(error.response.data);
+    } finally {
+      setLoading(false);
     }
   };
   return (
@@ -55,11 +62,6 @@ const Register = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
-                <small>
-                  {errors.email && (
-                    <div className="text-danger">{errors.email}</div>
-                  )}
-                </small>
               </div>
               <div className="mb-3">
                 <input
@@ -75,13 +77,28 @@ const Register = () => {
                   )}
                 </small>
               </div>
-
-              <button
-                type="submit"
-                className="btn btn-outline-info d-block mx-auto"
-              >
-                Register
-              </button>
+              {success && (
+                <div className="alert alert-success">
+                  Registration Succesful
+                </div>
+              )}
+              {loading ? (
+                <button
+                  type="submit"
+                  className="btn btn-outline-info d-block mx-auto"
+                  disabled
+                >
+                  <FontAwesomeIcon icon={faSpinner} spin />
+                  Please wait...
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  className="btn btn-outline-info d-block mx-auto"
+                >
+                  Register
+                </button>
+              )}
             </form>
           </div>
         </div>
