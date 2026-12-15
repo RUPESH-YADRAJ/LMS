@@ -13,7 +13,11 @@ const Main = () => {
             educational resources. Learn, teach, and manage everything in one
             place.
           </p>
-          <Button class="btn-outline-info" text="Login" url="/login" />
+          <Button
+            class="btn-outline-info"
+            text="Explore Now"
+            url="/dashboard"
+          />
         </div>
       </div>
     </>

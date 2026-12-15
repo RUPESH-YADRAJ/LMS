@@ -22,9 +22,17 @@ const Header = () => {
         </Link>
         <div>
           {isLoggedIn ? (
-            <button className="btn btn-danger" onClick={handleLogout}>
-              Logout
-            </button>
+            <>
+              <Button
+                text="Dashboard"
+                class="btn btn-outline-info"
+                url="/dashboard"
+              />
+              &nbsp;
+              <button className="btn btn-danger" onClick={handleLogout}>
+                Logout
+              </button>
+            </>
           ) : (
             <>
               <Button class="btn-outline-info" text="Login" url="/login" />
