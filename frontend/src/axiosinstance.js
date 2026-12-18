@@ -11,7 +11,6 @@ const axiosInstance = axios.create({
 // Request Interceptor
 axiosInstance.interceptors.request.use(
   function(config){
-    console.log('request==>', config);
     const accessToken = localStorage.getItem('accessToken')
     if(accessToken){
       config.headers['Authorization'] = `Bearer ${accessToken}`
@@ -36,7 +35,6 @@ axiosInstance.interceptors.response.use(
       const refreshToken = localStorage.getItem('refreshToken')
       try{
         const response = await axiosInstance.post('/token/refresh/',{refresh: refreshToken})
-        console.log('new token', response.data.access)
         localStorage.setItem('accessToken', response.data.access)
         originalRequest.headers['Authorization'] = `Bearer ${response.data.access}`
         return axiosInstance(originalRequest)
